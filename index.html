@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q-Learning Made Simple – Step-by-Step Interactive Learning</title>
+    <!-- KaTeX for math formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="container">
+            <h1>Q-Learning Made Simple</h1>
+            <p class="tagline">Understand Q-Learning step-by-step with mathematics, visuals, and live episode
+                simulation.</p>
+            <a href="#definition" class="btn btn-primary">Start Learning</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section: Definition -->
+        <section id="definition" class="card">
+            <h2>1. What is Q-Learning?</h2>
+            <div class="content">
+                <div class="theory-box">
+                    <h3>Reinforcement Learning (RL)</h3>
+                    <p>Think of RL as a way of training an agent (like a robot) by giving it <strong>rewards</strong>
+                        for good actions and <strong>penalties</strong> for bad ones. It learns by trial and error!</p>
+                </div>
+                <div class="theory-box">
+                    <h3>Q-Learning</h3>
+                    <p>Q-Learning is a specific type of RL where the agent learns a <strong>"Q-Table"</strong>. This
+                        table tells the agent how good a specific action is in a specific state. Over time, the agent
+                        learns the best path to a goal by maximizing its total reward.</p>
+                </div>
+                <div class="analogy">
+                    <div class="icon">🤖</div>
+                    <p><strong>Analogy:</strong> Imagine a robot in a maze. Every time it hits a wall, it gets -1 point.
+                        Every time it finds a battery, it gets +10 points. Q-Learning helps the robot remember which
+                        directions lead to batteries and which lead to walls.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Formula -->
+        <section id="formula" class="card">
+            <h2>2. The Mathematics of Learning</h2>
+            <p>The "Q-Value" of an action is updated using this equation:</p>
+            <div id="q-formula" class="math-display">
+                \[ Q(s, a) = Q(s, a) + \alpha [ r + \gamma \max_{a'} Q(s', a') - Q(s, a) ] \]
+            </div>
+            <div class="formula-breakdown">
+                <ul>
+                    <li><span class="term state">\(s\)</span> : Current State</li>
+                    <li><span class="term action">\(a\)</span> : Action taken</li>
+                    <li><span class="term reward">\(r\)</span> : Reward received</li>
+                    <li><span class="term alpha">\(\alpha\)</span> : Learning Rate (How fast we update)</li>
+                    <li><span class="term gamma">\(\gamma\)</span> : Discount Factor (Importance of future rewards)</li>
+                    <li><span class="term next-state">\(s'\)</span> : Next State</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section: Algorithm -->
+        <section id="algorithm" class="card">
+            <h2>3. Step-by-Step Algorithm</h2>
+            <div class="algo-steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <p>Initialize Q-table with zeros.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <p>For each episode, start at a random position.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <p>Choose an action (Explore or Exploit).</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">4</span>
+                    <p>Update Q-value based on the reward and next state.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">5</span>
+                    <p>Repeat until the Goal is reached or a Trap is hit.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Interactive Environment -->
+        <section id="interactive" class="card">
+            <h2>4. Interactive Simulation</h2>
+            <div class="env-container">
+                <div class="env-visual" id="env-grid">
+                    <div class="env-state trap" id="state-0">Trap (-5)</div>
+                    <div class="env-state start" id="state-1">Start Point</div>
+                    <div class="env-state normal" id="state-2">Normal State</div>
+                    <div class="env-state goal" id="state-3">+10 Reward</div>
+                    <div class="agent" id="agent">🤖</div>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+                <div class="param-controls card-sub">
+                    <h3>Simulation Parameters</h3>
+                    <div class="input-group">
+                        <label>Learning Rate (\(\alpha\)): <span id="alpha-val">0.5</span></label>
+                        <input type="range" id="param-alpha" min="0" max="1" step="0.1" value="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label>Discount Factor (\(\gamma\)): <span id="gamma-val">0.9</span></label>
+                        <input type="range" id="param-gamma" min="0" max="1" step="0.1" value="0.9">
+                    </div>
+                    <div class="input-group">
+                        <label>Exploration Rate (\(\epsilon\)): <span id="epsilon-val">0.2</span></label>
+                        <input type="range" id="param-epsilon" min="0" max="1" step="0.1" value="0.2">
+                    </div>
+                </div>
+
+                <div class="action-controls card-sub">
+                    <h3>Simulation Controls</h3>
+                    <div class="btn-group">
+                        <button id="btn-next-step" class="btn btn-secondary">Next Step</button>
+                        <button id="btn-next-episode" class="btn btn-secondary">Next Episode</button>
+                        <button id="btn-auto-run" class="btn btn-accent">Auto Run</button>
+                        <button id="btn-reset" class="btn btn-danger">Reset Q-Table</button>
+                    </div>
+                    <div id="sim-status" class="status-msg">Ready to start episode!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Step-by-Step Calculation -->
+        <section id="calculation" class="card">
+            <h2>5. Real-time Calculation Breakdown</h2>
+            <div class="calc-panel">
+                <div id="calc-display" class="math-display">
+                    Select "Next Step" to see the math in action!
+                </div>
+                <div id="calc-description"></div>
+            </div>
+        </section>
+
+        <!-- Section: Q-Table & Metrics -->
+        <section id="data-view" class="grid-2">
+            <div class="card">
+                <h2>6. Dynamic Q-Table</h2>
+                <div class="table-container">
+                    <table id="q-table">
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>Left</th>
+                                <th>Right</th>
+                            </tr>
+                        </thead>
+                        <tbody id="q-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>7. Performance Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="m-label">Episode</span>
+                        <span id="stat-episode" class="m-value">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="m-label">Avg Reward</span>
+                        <span id="stat-avg-reward" class="m-value">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="m-label">Avg Steps</span>
+                        <span id="stat-avg-steps" class="m-value">0</span>
+                    </div>
+                </div>
+                <div class="policy-view">
+                    <h3>Current Policy \(\pi(s)\)</h3>
+                    <div id="policy-visual" class="policy-arrows">
+                        <!-- Arrows generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Graphs -->
+        <section id="graphs" class="card">
+            <h2>8. Learning Progress</h2>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <canvas id="rewardChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <canvas id="stepsChart"></canvas>
+                </div>
+            </div>
+            <div class="metrics-grid" style="margin-top: 20px;">
+                <div class="metric-item">
+                    <span class="m-label">Graph Avg Reward</span>
+                    <span id="graph-avg-reward" class="m-value">0</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Graph Avg Steps</span>
+                    <span id="graph-avg-steps" class="m-value">0</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Latest Episode</span>
+                    <span id="graph-latest-episode" class="m-value">0</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Q-Learning Educational Tool &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "\\[", right: "\\]", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false }
+                ]
+            });
+        });
+    </script>
+</body>
+
+</html>

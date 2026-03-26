@@ -1,0 +1,499 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #64748b;
+    --accent: #10b981;
+    --danger: #ef4444;
+    --background: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+    --state-trap: #fee2e2;
+    --state-trap-border: #ef4444;
+    --state-goal: #dcfce7;
+    --state-goal-border: #22c55e;
+    --state-start: #e0e7ff;
+    --state-start-border: #6366f1;
+    --state-normal: #f1f5f9;
+    --state-normal-border: #cbd5e1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.hero .tagline {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--background);
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    border-left: 4px solid var(--primary);
+    padding-left: 15px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Theory Elements */
+.theory-box {
+    margin-bottom: 1rem;
+}
+
+.theory-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.analogy {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.analogy .icon {
+    font-size: 2rem;
+}
+
+/* Formula Styling */
+.math-display {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 1.2rem;
+    margin: 20px 0;
+    text-align: center;
+    border: 1px dashed var(--border);
+}
+
+.formula-breakdown ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.formula-breakdown li {
+    padding: 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+}
+
+.term {
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.state {
+    color: #4f46e5;
+    background: #e0e7ff;
+}
+
+.action {
+    color: #d946ef;
+    background: #fdf4ff;
+}
+
+.reward {
+    color: #10b981;
+    background: #dcfce7;
+}
+
+.alpha {
+    color: #f59e0b;
+    background: #fef3c7;
+}
+
+.gamma {
+    color: #6366f1;
+    background: #e0e7ff;
+}
+
+/* Algorithm Steps */
+.algo-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.step-num {
+    background: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Environment View */
+.env-container {
+    background: #f1f5f9;
+    padding: 40px 40px 80px 40px;
+    /* Increased bottom padding */
+    border-radius: 16px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.env-visual {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.env-state {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border: 3px solid;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9rem;
+    z-index: 2;
+    background-color: white;
+    transition: all 0.3s;
+    position: relative;
+    /* Added for label positioning */
+}
+
+.env-state::before {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+#state-0::before {
+    content: "S0";
+}
+
+#state-1::before {
+    content: "S1";
+}
+
+#state-2::before {
+    content: "S2";
+}
+
+#state-3::before {
+    content: "S3 (Goal)";
+}
+
+.env-state.trap {
+    background: var(--state-trap);
+    border-color: var(--state-trap-border);
+}
+
+.env-state.start {
+    background: var(--state-start);
+    border-color: var(--state-start-border);
+}
+
+.env-state.goal {
+    background: var(--state-goal);
+    border-color: var(--state-goal-border);
+}
+
+.env-state.normal {
+    background: var(--state-normal);
+    border-color: var(--state-normal-border);
+}
+
+.agent {
+    position: absolute;
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Controls */
+.controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card-sub {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+.btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.status-msg {
+    margin-top: 15px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 6px;
+    border-left: 4px solid var(--primary);
+    font-weight: 500;
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+.q-cell-updated {
+    animation: flash 1s;
+}
+
+@keyframes flash {
+    0% {
+        background-color: rgba(79, 70, 229, 0.3);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* Metrics */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metric-item {
+    text-align: center;
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.m-label {
+    font-size: 0.8rem;
+    display: block;
+    color: var(--text-muted);
+}
+
+.m-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.policy-arrows {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 0;
+}
+
+.policy-arrow {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Graphs */
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.chart-box {
+    height: 300px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 40px 0;
+    opacity: 0.7;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+
+    .grid-2,
+    .controls-grid,
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .state {
+        width: 70px;
+        height: 70px;
+        font-size: 0.7rem;
+    }
+}
